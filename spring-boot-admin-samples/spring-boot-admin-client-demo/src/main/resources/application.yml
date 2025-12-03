@@ -1,0 +1,63 @@
+
+
+logging:
+  file:
+    name: "target/boot-admin-sample-servlet.log"
+  pattern:
+    file: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID}){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n%wEx"
+  level:
+    root: debug
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    env:
+      post:
+        enabled: true
+    health:
+      show-details: ALWAYS
+  metrics:
+    # 关键：配置指标数据的保留时间
+    data:
+      retention: 7d  # 保留7天数据
+
+    # 配置更详细的指标
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      # 设置百分位数保留
+      percentiles:
+        http.server.requests: 0.5, 0.95, 0.99
+      sla:
+        http.server.requests: 100ms, 200ms, 500ms, 1s
+
+spring:
+  application:
+    name: spring-boot-admin-client-demo
+  profiles:
+    active:
+      - secure
+  boot:
+    admin:
+      client:
+        url: http://localhost:8080
+        username: "admin"       #These two are needed so that the client
+        password: "123456"   #can register at the protected server api
+        instance:
+          service-host-type: IP
+          metadata:
+            tags:
+              environment: dev
+              user.name: "admin"         #These two are needed so that the server
+              user.password: "123456" #can access the protected client endpoints
+  jmx:
+    enabled: true
+  main:
+    lazy-initialization: true
+server:
+  port: 8081
+
+
+

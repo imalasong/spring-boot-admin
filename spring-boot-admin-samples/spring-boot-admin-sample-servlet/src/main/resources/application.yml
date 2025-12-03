@@ -96,17 +96,17 @@ spring:
       on-profile: secure
   security:
     user:
-      name: "user"
-      password: "password"
+      name: "admin"
+      password: "123456"
   boot:
     admin:
       client:
         username: "user"       #These two are needed so that the client
-        password: "password"   #can register at the protected server api
+        password: "123456"   #can register at the protected server api
         instance:
           metadata:
-            user.name: "user"         #These two are needed so that the server
-            user.password: "password" #can access the protected client endpoints
+            user.name: "admin"         #These two are needed so that the server
+            user.password: "123456" #can access the protected client endpoints
 
 info.tags.security: secured
 
